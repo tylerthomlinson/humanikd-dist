@@ -32,7 +32,7 @@ Installs to `/usr/local/bin`. A new Mac has no such folder yet; the installer cr
 it. Creating or writing to it needs your password, so run the command in a terminal,
 and paste it as one line (`curl: (2) no URL specified` means it was split in two).
 `app.humanik.io/install.sh` redirects to this repo's latest `install.sh`; the GitHub
-address (`https://github.com/humanikio/humanikd-dist/releases/latest/download/install.sh`)
+address (`https://github.com/tylerthomlinson/humanikd-dist/releases/latest/download/install.sh`)
 works too.
 
 **Windows** — use PowerShell. (The line above cannot work here: PowerShell
@@ -138,12 +138,14 @@ refuse a file that does not match. To check by hand:
 sha256sum -c humanikd-<os>-<arch>.sha256
 cosign verify-blob humanikd-<os>-<arch> \
   --bundle humanikd-<os>-<arch>.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/humanikio/humanikd/\.github/workflows/release\.yml@' \
+  --certificate-identity-regexp '^https://github.com/tylerthomlinson/humanikd/\.github/workflows/release\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 The cosign check proves the file was built by our release workflow and not changed
 since.
+
+This command is for v0.1.47 and later.
 
 ## Manual download
 
@@ -487,11 +489,11 @@ all count an out-of-date app.
 An app older than v0.1.30 cannot update itself. Run the install command once:
 
 ```bash
-curl -fsSL https://github.com/humanikio/humanikd-dist/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/tylerthomlinson/humanikd-dist/releases/latest/download/install.sh | sh
 ```
 
 ```powershell
-irm https://github.com/humanikio/humanikd-dist/releases/latest/download/install.ps1 | iex
+irm https://github.com/tylerthomlinson/humanikd-dist/releases/latest/download/install.ps1 | iex
 ```
 
 ## What's new in v0.1.29
@@ -703,7 +705,7 @@ $ humanikd version
 humanikd 0.1.17
 update available: 0.1.17 → 0.1.18
 upgrade in place with:
-  curl -fsSL https://github.com/humanikio/humanikd-dist/releases/latest/download/install.sh | sh
+  curl -fsSL https://github.com/tylerthomlinson/humanikd-dist/releases/latest/download/install.sh | sh
 ```
 
 Before, it printed the number and nothing else, so the question people actually
