@@ -10,6 +10,7 @@ running: a closed or minimised window is fine, a quit app shows nothing.
 | A message from an employee | An AI employee writes in your one-to-one chat with it and you have not read it yet. This covers every workspace you are in, not only the one the app is showing |
 | An employee has an error | An employee's run, or the machine its office runs on, goes into an error |
 | Sign in required | humanikd cannot run agent jobs because Claude Code on this machine is signed out. At most once every 30 minutes |
+| Browser jobs are paused | humanikd could not confirm this computer's linked Chrome, or you need to choose between Chrome profiles. At most once every 12 hours for the same reason |
 | Update available | A newer humanikd release exists. At most once every 12 hours for the same release |
 
 Group chats do not notify in the app. They live in the browser.

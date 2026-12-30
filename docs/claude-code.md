@@ -5,7 +5,9 @@ starts it once for each job, with the tools, folder and time limit you set, and
 stops it when the job ends. See [Models, frameworks and agents](models-and-frameworks.md)
 for how it fits with the rest.
 
-In the app: **Frameworks › Claude Code**.
+In the app: **Frameworks › Claude Code**. The page has tabs: **Setup** (which
+setup and the account), **Connectors**, **Browser**, **Model**, **Limits** and
+**Job command**.
 
 Claude Code is Anthropic's program, not part of humanikd. humanikd decides how each
 job starts it (the command below). It changes one thing in Claude Code's own
@@ -258,15 +260,35 @@ Claude Code's docs: [command-line flags](https://code.claude.com/docs/en/cli-ref
 [permission modes](https://code.claude.com/docs/en/permissions#permission-modes),
 [running Claude Code from a program](https://code.claude.com/docs/en/headless).
 
-## Browser (Claude in Chrome)
+## Browser
 
-Jobs can use the real Chrome window on this computer, signed in as you, through
-the Claude extension for Chrome. Turn it on with **Let jobs use Chrome**. The
-page checks what Chrome needs: the extension installed and signed in, Chrome
-able to reach Claude Code, Chrome open, and Claude Code signed in with a Claude
-account.
+Jobs can drive the Chrome on this computer, signed in as you. Humanik gives you
+two engines for this, on the **Browser** tab. Each has its own switch, and both
+can be on.
 
-### Link this computer's Chrome
+- **Claude in Chrome**: Anthropic's Chrome extension, paired to your Claude
+  account. It needs Claude Code signed in with a Claude plan (Pro, Max, Team or
+  Enterprise). Nothing is downloaded by humanikd. Which sites jobs may use is set
+  in the extension's own settings.
+- **browser-use**: open source; humanikd installs a pinned copy (60 to 75 MB once
+  per version) only while its switch is on. It reaches Chrome through Chrome's own
+  remote debugging on this computer (127.0.0.1), so it works with any sign-in: a
+  Claude plan, a Console key, or a separate setup routed to another provider.
+  Chrome asks "Allow remote debugging?" once each time it starts; **Connect to
+  Chrome** brings that up while you are there.
+
+The tab shows the full comparison. When both are on, a job gets both tool sets on
+the same Chrome, and its brief tells it to use one engine for one task. When the
+setup signs in with a Console key, the Claude in Chrome card says so and offers to
+turn on browser-use.
+
+### Claude in Chrome
+
+Turn it on with **Use Claude in Chrome**. The card checks what it needs: Claude
+Code signed in with a Claude plan, the extension installed and signed in, Chrome
+able to reach Claude Code, and Chrome open.
+
+#### Link this computer's Chrome
 
 Browsers, like connectors, belong to your Claude account. If the same account is
 signed in to Chrome on two computers, a job could see both. So humanikd links
@@ -276,8 +298,8 @@ In the app:
 
 1. Open Chrome on this computer, in the profile you want jobs to use, with the
    Claude extension signed in.
-2. Open **Frameworks › Claude Code**. In **Browser (Claude in Chrome)**, turn on
-   **Let jobs use Chrome** and press **Save and restart** if it was off.
+2. Open **Frameworks › Claude Code › Browser**. Turn on **Use Claude in Chrome**
+   and press **Save and restart** if it was off.
 3. Press **Link this computer's Chrome**. It takes up to a minute. humanikd asks
    the Claude extension for the browsers on your Claude account, then checks which
    one is on this computer: it has each browser with this computer's system open
@@ -295,14 +317,15 @@ In the app:
    **Verified**. No restart is needed: each job reads the link when it starts.
 
 If the check cannot run (for example, your Chrome blocks pages on `127.0.0.1`),
-humanikd links from the browser list alone, as older versions did, and shows the
-link as **Not verified**. When several browsers could be this computer's, it
+humanikd links from the browser list alone and shows the link as **Not
+verified**. Jobs cannot use it until it passes a check. When several browsers could be this computer's, it
 says so, because one may be another computer with the same system.
 
-**Check** tests the link again now. humanikd also checks it by itself when it
-starts and when it reconnects, at most every 10 minutes. If a check shows the
-linked browser is on another computer, browser jobs here are refused until you
-press **Link again**. Your other computers stay on your Claude account; humanikd
+**Check** tests the link again now. humanikd also checks it by itself about a
+minute after it starts and after the computer wakes, at most every 10 minutes.
+If the linked Chrome does not pass and **Keep this link working** is on, humanikd
+links the browser on this computer that does. If several pass, browser jobs here
+pause until you press **Link again** and choose. Your other computers stay on your Claude account; humanikd
 only stops using them here.
 
 **Name it in Chrome** opens Chrome's own Connect screen. Click **Connect** in
@@ -323,7 +346,7 @@ What the link does:
   and each refused action, is written to humanikd's log. Both are on This
   machine › Logs, under Browser.
 
-### How browser jobs are checked
+#### How browser jobs are checked
 
 Chrome remembers the browser picked last on your Claude account, and a browser
 action that does not choose a browser goes to that one, even when it is on
@@ -362,15 +385,19 @@ On Windows the page cannot always check "Chrome can reach Claude Code", because
 Chrome keeps that setting in the registry there. The line then says it could not
 check, instead of "not yet". If jobs can use Chrome, it is done.
 
-### Keep this link working
+#### Keep this link working
 
 When you link, the app asks whether humanikd may keep the link working by
-itself. With that on, when a job finds this computer's Chrome not connected
-(Chrome is closed, or the extension got a new id after a reinstall), humanikd
-opens Chrome on this computer, runs the same `127.0.0.1` check, and links the
-one browser that passes in place of the old one. The job is told the new id and
-goes on. A browser that fails the check is never linked; if several Chrome
-profiles here pass, it asks you to link again and choose. It stays on until you
+itself. With that on, when the linked Chrome does not pass its check, after a
+wake or in a job, humanikd runs the same `127.0.0.1` check on the other browsers
+with this computer's system and links the one that passes in place of the old
+one. When a job needs the browser and Chrome is not connected (it is closed, or
+the extension got a new id after a reinstall), humanikd opens Chrome on this
+computer first. It never opens Chrome after a wake. The job is told the new id
+and goes on. A browser that fails the check is never linked; if several Chrome
+profiles here pass, it asks you to link again and choose. If the profile you
+linked is closed and one other profile here passes, humanikd links that one, so
+leave this off if your profiles must not be swapped. It stays on until you
 turn off **Keep this link working** on the Browser card, or run
 `humanikd chrome repair off` (`humanikd chrome link --repair` turns it on when
 linking from a terminal). Links made before v0.1.45 have it off. The repair runs
@@ -410,7 +437,7 @@ later**.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Longest a job may run | A job still running after this is stopped | 2 hours |
+| Longest a job may run | A job still running after this is stopped. 2 hours is also the most you can set | 2 hours |
 | When Claude Code needs signing in again | Show a desktop notice, or do nothing | Show a notice |
 
 What jobs may do on this computer (tools, the working folder, write access) is
