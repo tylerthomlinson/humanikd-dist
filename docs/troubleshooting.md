@@ -20,7 +20,7 @@ The rows below are the problems whose message points somewhere other than the ca
 | `Load failed: 5: Input/output error` when starting the service (macOS) | humanikd kept failing to start, and macOS still holds the service while it waits to retry. Run `launchctl kickstart -k gui/$(id -u)/humanikd`. From v0.1.24, `humanikd service start` does this itself |
 | The daemon stops at startup naming a key | A misspelled or misplaced setting in `config.yaml`. Most often `allowed_tools` written at the top level instead of under `backend.claude_agent` |
 | `humanikd upgrade` says you are current, but you are not | You are on a build made from source |
-| A notification says humanikd is out of date | A newer release exists. Run the command in the notification, or `humanikd upgrade` to see it. The daemon checks each time it starts and shows this at most once every 12 hours for the same release |
+| A notification says humanikd is out of date | A newer release exists. Run the command in the notification, or `humanikd upgrade` to see it. The daemon checks each time it starts and after the computer wakes, and shows this at most once every 12 hours for the same release |
 | No update notification, but `serve.log` says out of date | The daemon runs as a system service, which has no desktop to show it on, or this is a build made from source, which only logs it |
 
 ## Claude Code agents
@@ -44,9 +44,9 @@ The rows below are the problems whose message points somewhere other than the ca
 | --- | --- |
 | `None of the browsers on your Claude account is on this computer` | Chrome is not open here, or the Claude extension here is signed out or signed in to another Claude account. Open Chrome, check the extension, and link again |
 | A list of Chrome profiles to choose from | More than one Chrome profile on this computer is signed in to the extension. Press **Use this profile** on the one jobs should use, or run `humanikd chrome link --pick` |
-| **Not verified** on the link | humanikd could not check that the browser is on this computer (no page reached `127.0.0.1`). Open Chrome on this computer and press **Check**. If your Chrome blocks `127.0.0.1` (some work-managed Chrome does), the link keeps working, unverified |
-| `This link points to Chrome on another computer` | A check opened a page in the linked browser and the page never reached this computer. Press **Link again** (or `humanikd chrome link`). Browser jobs here are refused until then |
-| A tab opened in Chrome on my other computer | Linking and **Check** open a page in each browser with this computer's system, to find the one that is here. The tab closes by itself |
+| **Not verified** on the link | humanikd could not check that the browser is on this computer (no page reached `127.0.0.1`), so browser jobs here are refused until it passes. Open Chrome on this computer and press **Check**; a job also checks it when it selects the browser. If your Chrome blocks `127.0.0.1` (some work-managed Chrome does), it cannot pass: use browser-use instead |
+| `Browser jobs here are paused` | The linked Chrome did not pass the last check. Open Chrome on this computer and press **Check** (or run `humanikd chrome verify`), or press **Link again** and choose. Before v0.1.54 this read `This link points to Chrome on another computer`, and could be wrong after the computer slept: update humanikd |
+| A tab opened in Chrome on my other computer | Linking opens a page in each browser with this computer's system, to find the one that is here. humanikd does the same when the linked Chrome did not pass its check and **Keep this link working** is on. The tab closes by itself |
 | `The list of Chrome profiles is out of date` | More than 10 minutes passed since the list was made. Press **Link this computer's Chrome** again |
 | A job says `this computer's Chrome is not linked` | Link it on **Frameworks › Claude Code**, or run `humanikd chrome link`. No restart is needed |
 | A job says `call select_browser with deviceId …` | The agent tried a browser action before selecting this computer's Chrome. It is told which browser to select and normally goes on by itself |

@@ -188,6 +188,110 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.54
+
+**Browser jobs keep working after your computer sleeps.** humanikd could decide that your linked Chrome
+was on another computer when a check ran while the computer was falling asleep, and then refuse every
+browser job until you linked it again. It now checks once the computer has been awake for a minute, and
+a failed check no longer stops browser jobs. A link stopped by an older version recovers by itself.
+
+**Keep this link working now also works after a wake.** When it is on and your linked Chrome does not
+pass the check, humanikd links the browser on this computer that does.
+
+**Browser jobs need a verified link.** A link shown as Not verified is checked when a job first uses it, and
+the job is refused if the browser does not pass. A Chrome that blocks pages on `127.0.0.1` cannot run
+browser jobs with Claude in Chrome.
+
+**New releases show up sooner.** humanikd and the app look for one after your computer wakes, and the app
+when you open its window.
+
+**2 hours is the longest a job may run.** Humanik never gives a run more than 2 hours, so the app no longer offers
+4 hours under **Longest a job may run**, and a higher `request_timeout` is read as 2 hours. A shorter limit still works.
+
+## What's new in v0.1.53
+
+**Claude Code knows the real size of a third-party model.** When your Claude Code setup points at a
+model through a gateway (for example a Qwen or DeepSeek model), Claude Code does not know how much
+that model can hold and guesses. Humanik now looks the model up on its model list and starts Claude
+Code with that model's window and longest reply, so Claude Code compacts the chat at the right
+time. A value you set yourself in your Claude Code setup always wins. Claude models are left alone.
+
+**Humanik can compact a long Claude Code chat.** When a huma's chat on your machine gets close to the
+model's limit, Humanik asks humanikd to run `/compact` on that chat's Claude Code session, with no
+tools. Your next message carries on from the summary.
+
+## What's new in v0.1.52
+
+**Chat cards match the web app.** The app's chats no longer show the Board, the Bulletin, Agora or
+cloud browsers, which were taken out of HumanikOS. An older message that opened one of them now
+says it is no longer available, and links that used to lead there open the conversation or the
+chat instead.
+
+## What's new in v0.1.51
+
+**browser-use says what is wrong and what to do.** When browser-use cannot reach Chrome, the card
+now opens with a "What to do now" box: the cause in plain words and the one button that fixes it.
+It knows Chrome being closed, Chrome's remote debugging setting being off, macOS blocking access to
+Chrome's folder (it then walks you through giving Humanik OS and humanikd Full Disk Access), and
+Chrome waiting for you to click Allow. The card's label says the same in a few words, and a job
+that runs without browser-use is told the same cause.
+
+**browser-use connects on Macs that blocked it.** macOS could refuse browser-use the file in
+Chrome's folder that holds Chrome's address, even with Full Disk Access. humanikd now finds Chrome's
+address itself and hands it to browser-use, so no permission is needed. Connect to Chrome keeps
+trying for up to 3 minutes: if Chrome shows its Allow box more than once, click Allow on the one
+showing.
+
+## What's new in v0.1.50
+
+**browser-use shows Chrome's one-time setting.** Chrome keeps remote debugging off until you turn it
+on, and before this the app only showed an error with a log path. The browser-use card now has it as
+its own step, "Chrome allows remote debugging", with an Open Chrome's setting button that opens the
+page where you turn on Allow remote debugging. When you come back to the app it checks again by
+itself.
+
+## What's new in v0.1.49
+
+**Chats match the web app.** The chat list has All, This computer and Humi to humi tabs, marks read
+only chats, and shows person DMs and channels. You get a notification when someone messages you
+directly or mentions you. A tab you click shows at once, with a loading sign while the list changes.
+
+**Huma view and Nova in the app.** Opening a huma shows its overview and a This computer tab: which
+machine it thinks with and why. Nova opens beside your chats.
+
+**Both browsers in one place.** Claude in Chrome and browser-use sit together under Browser, with a
+plain comparison of when to use each. A job that has both is told which one to use for what.
+
+## What's new in v0.1.48
+
+**browser-use now installs.** In v0.1.47, turning browser-use on downloaded and checked it, and then
+the install deleted its own files just before moving them into place, so the app kept showing it as
+not installed. Update, and humanikd installs it the next time it starts with browser-use on.
+
+## What's new in v0.1.47
+
+**Jobs can use Chrome with any model provider, through browser-use.** Claude in Chrome needs a
+Claude plan. browser-use is a second way for jobs to drive the Chrome on this computer, signed in
+as you, and it works with a Claude Console key or a setup routed to another provider. Turn it on in
+the app under Frameworks › Claude Code › Browser (browser-use). It is off until you turn it on, and
+both browsers can be on at once.
+
+When you turn it on, humanikd downloads browser-use and its own copy of Python (60 to 75 MB, depending on the computer) once
+for this version. The download is checked before anything is unpacked: its checksum is built into
+this release of humanikd, and the list of checksums is signed by our release workflow. Nothing is
+downloaded while it is off, and turning it off disconnects it from Chrome. Chrome asks "Allow remote debugging?"
+once each time it starts: press Connect to Chrome in the app so the question comes up while you are
+there, not during a job. Until Chrome is connected, jobs run without browser-use and are told why.
+`humanikd verify` has a new Browser (browser-use) section that shows each step.
+
+**Keep this link working no longer worries jobs about a closed Chrome.** The repair now tells the
+job that a closed Chrome is expected, so the job stops reporting a dropping connection, and the
+repair's log lines no longer repeat old check results.
+
+**One API address.** The example config and the app's fallback now use `api.humanik.io`. The
+install commands use the new GitHub account name; the old links still work, and older releases
+still verify.
+
 ## What's new in v0.1.46
 
 **Keep this link working now really repairs the link.** In v0.1.45 the repair was set up but never
