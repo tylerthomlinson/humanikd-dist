@@ -190,6 +190,12 @@ Everything humanikd writes lives under `~/.humanikd/`. **Back up
 `identity.json`**: it is this machine's enrollment key and cannot be reissued.
 `~/.humanikd/serve.log` is the first place to look when something is wrong.
 
+## What's new in v0.1.55
+
+**Updates come straight from this repo.** The update check, the desktop app's updater and the Windows installer
+now go directly to `tylerthomlinson/humanikd-dist`. Please update to this version, so later updates reach you
+the same way. Nothing else changes.
+
 ## What's new in v0.1.54
 
 **Browser jobs keep working after your computer sleeps.** humanikd could decide that your linked Chrome
